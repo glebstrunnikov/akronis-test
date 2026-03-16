@@ -1,0 +1,284 @@
+Frontend Take-Home Assignment (2–3 Days)
+If you have any questions or require any clarification regarding this assignment, please contact alex.levin@acronis.com via email.
+Good luck.
+Partner Portal – Deal Management Dashboard
+1. Time Expectation
+The assignment is designed to be completed within 2–3 days.
+The focus is on:
+•	Code quality
+•	Architecture decisions
+•	Secure coding practices
+•	Clear documentation
+•	Thought process and reasoning
+You are not expected to build a full production system, but rather a well-structured feature that demonstrates your engineering approach.
+2. Objective
+Build a small production-style frontend feature similar to a Partner Portal Deal Management Dashboard.
+You may create any UI design you choose.
+The goal of this assignment is to evaluate:
+•	Frontend architecture and structure
+•	Data handling and API interaction
+•	Responsive UI implementation
+•	Internationalization (multi-language)
+•	Security awareness
+•	Estimation and reporting ability
+•	Product thinking
+•	Optional AI-driven feature ideas
+3. Core Feature Requirements
+Create a Deal Management Dashboard.
+3.1 Deal List Page
+Display a list of deals with the following fields:
+•	Deal Name
+•	Account Name
+•	Status (Open / Approved / Rejected)
+•	Amount
+•	Created Date
+3.2 Deal Details Page
+Clicking a deal should open a Deal Details view displaying full information about the deal.
+Basic navigation back to the list should be provided.
+3.3 Pagination or Infinite Scroll
+Implement one of the following:
+•	Pagination
+•	Infinite scrolling
+Explain your decision in the README.
+4. Search Requirements (Mandatory)
+Implement global search that searches across all relevant fields.
+Search must include:
+•	Deal Name
+•	Account Name
+•	Status
+•	Deal ID (if implemented)
+Search behavior:
+•	Case insensitive
+•	Trims extra spaces
+•	Debounced input (recommended ~300ms)
+•	Must work together with filters
+5. Filtering Requirements (Mandatory)
+Add filtering capabilities for the displayed columns.
+Required filters:
+Status
+•	Multi-select filter
+•	Values: Open / Approved / Rejected
+Amount
+•	Range filter (min / max)
+Created Date
+•	Date range filter
+Account Name
+•	Text filter (contains)
+Deal Name
+•	Text filter (contains)
+Filters must support:
+•	Combining multiple filters simultaneously
+•	Clear All Filters option
+•	Visual indication of active filters
+6. Deduplication Logic (Mandatory)
+The system must prevent duplicate records appearing in the UI.
+Duplicates may occur due to:
+•	API issues
+•	Pagination overlaps
+•	Data refresh
+Requirements:
+•	Use a unique identifier (dealId) for deduplication
+•	If duplicates are detected:
+o	Keep the most recently updated record
+•	Apply deduplication after:
+o	API fetch
+o	Pagination merging
+o	Data refresh
+Document the approach in the README.
+7. Responsive Design (Mandatory)
+Your UI must support three breakpoints.
+Mobile
+ ~360px width
+Tablet
+ ~768px width
+Desktop
+ ~1280px width
+Requirements:
+•	Layout remains usable and readable
+•	Tables adapt appropriately for smaller screens
+•	Search and filters must remain accessible
+•	No broken layouts
+8. Multi-Language Support (Mandatory)
+Implement internationalization (i18n).
+Requirements:
+•	Support at least four languages(English, Japanese, German, Spanish)
+•	All user-visible text must be externalized
+•	Provide a language switcher
+•	Document your i18n implementation approach
+9. Security Requirements – Cyber Secure Code (Mandatory)
+Your solution must demonstrate secure front-end coding practices.
+Examples include:
+•	Treat all user input as untrusted
+•	Avoid XSS vulnerabilities
+•	Do not render raw HTML from user input
+•	Avoid exposing sensitive data in logs
+•	Maintain safe data handling practices
+Role-Based Access Simulation
+Simulate two roles:
+Admin
+•	Can see all deals
+Partner
+•	Can see only assigned deals
+Note:
+ Frontend checks alone are not secure; they should be enforced server-side in real systems.
+Security Documentation
+In the README, describe:
+•	Top 5 frontend security risks
+•	How your implementation mitigates them
+Example risks:
+•	XSS
+•	Dependency vulnerabilities
+•	Sensitive data leakage
+•	Improper error handling
+•	Token storage issues
+10. Estimation Plan (Mandatory Deliverable)
+Provide a file named:
+ESTIMATION.md
+Include:
+Work Breakdown Structure (WBS)
+ Break the feature into tasks such as:
+•	UI development
+•	API integration
+•	Search implementation
+•	Filters
+•	Deduplication logic
+•	Responsive design
+•	i18n
+•	Security review
+•	Documentation
+Estimation Method
+ Explain briefly how you estimated the work.
+Estimate Table Include:
+Task
+ Estimated time
+ Confidence level
+ Dependencies
+Assumptions
+Example:
+•	API contract is stable
+•	Authentication not required
+•	Design flexibility allowed
+Risks
+Identify potential risks and mitigation strategies.
+11. Feature Development Report (Mandatory Deliverable)
+Provide a file named:
+REPORT.md
+Include:
+Planned vs actual time spent
+Challenges encountered
+Design decisions made
+What you would improve with one more day of work
+Known limitations or technical debt
+
+
+12. Optional AI Scenarios (Bonus)
+You may optionally implement one AI-inspired enhancement.
+This section is intentionally open for creativity.
+Possible examples:
+Smart Search
+Natural language search queries such as:
+“Show approved deals above 10k”
+Deal Insights
+Automatic deal summaries such as:
+“High value deal recently approved”
+Smart Tagging
+Automatically tag deals as:
+•	High Value
+•	Recently Created
+•	Stale Deal
+Suggested Filters
+System suggests useful filters based on dataset patterns.
+Simple AI Assistant
+A lightweight chat-like tool to query deals.
+Example:
+“Show rejected deals last week”
+If implemented, document:
+•	What problem it solves
+•	Whether AI or rule-based logic was used
+•	Limitations of the approach
+13. Technical Stack
+The framework: Vue.js 3
+You may choose your own:
+•	State management
+•	Styling approach
+•	API integration strategy
+AI tools can be utilized for design and code generation; however, it is essential to provide clear explanations and explicitly highlight the contributions made by yourself.
+If you implement any AI scenario, include (Add to readmeAI.md):
+•	What problem it solves
+•	Why it improves UX
+•	Implementation approach (AI vs logic)
+•	Limitations
+14. Required Deliverables
+Submit the following:
+1.	Source code repository (your personal GitHub)
+2.	README.md including:
+a.	Setup instructions
+b.	Architecture explanation
+c.	Responsive design approach
+d.	i18n strategy
+e.	Security considerations
+f.	AI usage disclosure (if used)
+3.	ESTIMATION.md
+4.	REPORT.md
+15. Additional Technical Requirements
+Real-Time Data Updates
+The data should support real-time updates.
+You may choose one of the following approaches:
+•	Polling
+•	WebSocket-based updates
+Please explain your choice in the documentation, including why it is appropriate for this feature.
+Caching
+Implement a caching strategy to reduce unnecessary API requests and improve performance.
+Please document:
+•	What is being cached
+•	Where caching is applied
+•	Cache invalidation approach
+•	Trade-offs of your solution
+A simple and practical approach is preferred over an overly complex implementation.
+API Error Handling
+Your solution must handle simulated API failures, including:
+•	HTTP 500 errors
+•	Request timeout scenarios
+The UI should provide clear and user-friendly feedback for these cases.
+Expected behavior includes:
+•	Error state presentation
+•	Retry option
+•	No broken or inconsistent UI state after failure
+Required Architecture / Decision Document
+Please provide a separate file named:
+DECISIONS.md
+This document should briefly explain the reasoning behind your implementation choices.
+Include the following sections:
+1. Architecture Choice
+Explain why you selected this application structure and architectural approach.
+2. State Management Choice
+Explain why you selected your state management solution and how it fits the size and complexity of this task.
+3. Scalability Approach
+Describe how you would scale this solution if the application needed to support significantly more data, users, or complexity.
+4. Bottlenecks and Risks
+Identify the main bottlenecks, limitations, or technical risks in your current implementation.
+Examples may include:
+•	Data rendering performance
+•	Large dataset filtering/searching
+•	Repeated API requests
+•	Client-side state growth
+•	Real-time update handling
+16 . Evaluation Criteria
+Submissions will be evaluated based on:
+Architecture and code structure
+ 25%
+Code quality and maintainability
+ 20%
+API and data handling
+ 20%
+Responsive UI implementation
+ 15%
+Internationalization (i18n)
+ 10%
+Security awareness
+ 5%
+Estimation and reporting quality
+ 5%
+Optional AI scenario creativity
+ Bonus
+
