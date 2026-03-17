@@ -1,0 +1,155 @@
+[
+  {
+    "id": "DEAL-001",
+    "userId": "user-001",
+    "userName": "TechCorp Inc.",
+    "title": "Enterprise SaaS Package",
+    "description": "Comprehensive cloud-based solution with advanced analytics, 24/7 support, and custom integrations for enterprise clients.",
+    "amount": 150000,
+    "status": "open",
+    "createdAt": "2024-01-15T02:00:02Z",
+    "updatedAt": "2026-03-16T23:40:59Z"
+  },
+  {
+    "id": "DEAL-002",
+    "userId": "user-002",
+    "userName": "Startup Solutions Ltd.",
+    "title": "Startup Growth Plan",
+    "amount": 25000,
+    "status": "approved",
+    "createdAt": "2024-01-20T00:03:00Z",
+    "updatedAt": "2024-01-22T14:15:00Z"
+  },
+  {
+    "id": "DEAL-003",
+    "userId": "user-001",
+    "userName": "TechCorp Inc.",
+
+    "title": "Mid-Market Integration Suite",
+    "description": "Scalable integration platform with API access, workflow automation, and dedicated account management.",
+    "amount": 75000,
+    "status": "open",
+    "createdAt": "2024-01-25T12:00:00Z",
+    "updatedAt": "2024-01-28T16:45:00Z"
+  },
+  {
+    "id": "DEAL-004",
+    "userId": "user-003",
+    "userName": "Professional Services Inc.",
+    "title": "Professional Services Contract",
+    "description": "Custom development and implementation services with ongoing technical support and maintenance.",
+    "amount": 95000,
+    "status": "rejected",
+    "createdAt": "2024-02-01T22:05:00Z",
+    "updatedAt": "2024-02-03T11:20:00Z"
+  },
+  {
+    "id": "DEAL-005",
+    "userId": "user-002",
+    "userName": "Startup Solutions Ltd.",
+    "title": "Educational Institution License",
+    "description": "Multi-year software license for educational institutions including student access and training resources.",
+    "amount": 35000,
+    "status": "approved",
+    "createdAt": "2024-02-05T15:11:11Z",
+    "updatedAt": "2024-02-07T09:30:00Z"
+  },
+  {
+    "id": "DEAL-006",
+    "userId": "user-001",
+    "userName": "TechCorp Inc.",
+    "title": "Government Sector Deployment",
+    "amount": 250000,
+    "status": "approved",
+    "createdAt": "2024-02-10T00:00:12Z",
+    "updatedAt": "2024-02-12T13:45:00Z"
+  },
+  {
+    "id": "DEAL-007",
+    "userId": "user-004",
+    "userName": "Retail Solutions Co.",
+    "title": "Retail Chain Expansion",
+    "description": "Point-of-sale system upgrade for multi-location retail operations with inventory synchronization.",
+    "amount": 120000,
+    "status": "open",
+    "createdAt": "2024-02-12T08:00:54Z",
+    "updatedAt": "2024-02-14T17:20:00Z"
+  },
+  {
+    "id": "DEAL-008",
+    "userId": "user-003",
+    "userName": "Professional Services Inc.",
+    "title": "Healthcare Provider Network",
+    "description": "HIPAA-compliant data management system for healthcare networks with patient portal and analytics.",
+    "amount": 180000,
+    "status": "open",
+    "createdAt": "2024-02-15T00:00:00Z",
+    "updatedAt": "2024-02-17T12:00:00Z"
+  },
+  {
+    "id": "DEAL-009",
+    "userId": "user-002",
+    "userName": "Startup Solutions Ltd.",
+    "title": "Financial Services Platform",
+    "description": "Secure fintech solution with compliance reporting, transaction processing, and real-time analytics dashboard.",
+    "amount": 220000,
+    "status": "open",
+    "createdAt": "2024-02-18T10:30:00Z",
+    "updatedAt": "2024-02-20T14:15:00Z"
+  },
+  {
+    "id": "DEAL-010",
+    "userId": "user-001",
+    "userName": "TechCorp Inc.",
+    "title": "Manufacturing Automation Suite",
+    "description": "IoT-enabled production monitoring system with predictive maintenance and quality control features.",
+    "amount": 185000,
+    "status": "approved",
+    "createdAt": "2024-02-22T09:45:30Z",
+    "updatedAt": "2024-02-24T16:20:00Z"
+  },
+  {
+    "id": "DEAL-011",
+    "userId": "user-003",
+    "userName": "Professional Services Inc.",
+    "title": "Logistics Management System",
+    "description": "End-to-end supply chain visibility platform with route optimization and real-time tracking capabilities.",
+    "amount": 165000,
+    "status": "open",
+    "createdAt": "2024-02-25T11:20:00Z",
+    "updatedAt": "2024-02-27T13:40:00Z"
+  },
+  {
+    "id": "DEAL-012",
+    "userId": "user-004",
+    "userName": "Retail Solutions Co.",
+    "title": "Energy Management Console",
+    "description": "Smart grid monitoring solution for utility companies with demand forecasting and consumption analytics.",
+    "amount": 210000,
+    "status": "approved",
+    "createdAt": "2024-02-28T14:55:00Z",
+    "updatedAt": "2024-03-02T10:30:00Z"
+  },
+  {
+    "id": "DEAL-013",
+    "userId": "user-002",
+    "userName": "Startup Solutions Ltd.",
+    "title": "Travel & Hospitality Booking Engine",
+    "description": "White-label booking platform with dynamic pricing, multi-currency support, and integrated payment gateway.",
+    "amount": 140000,
+    "status": "rejected",
+    "createdAt": "2024-03-03T08:15:00Z",
+    "updatedAt": "2024-03-05T11:45:00Z"
+  },
+  {
+    "id": "DEAL-014",
+    "userId": "user-001",
+    "userName": "TechCorp Inc.",
+    "title": "Real Estate Management Platform",
+    "description": "Comprehensive property management solution with tenant portal, maintenance tracking, and financial reporting.",
+    "amount": 95000,
+    "status": "open",
+    "createdAt": "2024-03-06T13:20:00Z",
+    "updatedAt": "2024-03-08T15:50:00Z"
+  }
+]

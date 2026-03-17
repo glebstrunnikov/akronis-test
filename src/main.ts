@@ -1,12 +1,38 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import { VueQueryPlugin } from '@tanstack/vue-query'
 
 import App from './App.vue'
 import router from './router'
+import './assets/style.css'
+
+import { library, dom } from '@fortawesome/fontawesome-svg-core'
+import {
+  faArrowsRotate,
+  faPlus,
+  faChevronDown,
+  faChevronUp,
+} from '@fortawesome/free-solid-svg-icons'
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
 const app = createApp(App)
-
+app.use(VueQueryPlugin, {
+  queryClientConfig: {
+    defaultOptions: {
+      queries: {
+        staleTime: 10_000, // data considered fresh for 10s
+        gcTime: 5 * 60_000, // unused cache garbage collected after 5min
+        retry: 2, // retry failed requests twice
+        refetchOnWindowFocus: true, // refetch when user returns to tab
+      },
+    },
+  },
+})
 app.use(createPinia())
 app.use(router)
+
+library.add(faArrowsRotate, faPlus, faChevronDown, faChevronUp)
+
+app.component('font-awesome-icon', FontAwesomeIcon)
 
 app.mount('#app')

@@ -26,7 +26,7 @@
 - No real authentication required — role-based access is simulated on the frontend only.
 - Design flexibility allowed.
 - Mock data is sufficient.
-- The deals include only the properties specified in the requirements and can be assigned to only one partner.
+- All deal amounts are denominated in USD with cent-level precision.
 - Modern browser support only — no need to support IE or very old browsers.
 - No accessibility audit required.
 - Deal data volume is moderate — the dataset is in the tens/hundreds/low thousands, not millions.

@@ -1,0 +1,7 @@
+[
+  { "id": "user-001", "name": "TechCorp Inc.", "role": "user" },
+  { "id": "user-002", "name": "Startup Solutions Ltd.", "role": "user" },
+  { "id": "user-003", "name": "Professional Services Inc.", "role": "user" },
+  { "id": "user-004", "name": "Retail Solutions Co.", "role": "user" },
+  { "id": "user-admin", "name": "Admin", "role": "admin" }
+]
