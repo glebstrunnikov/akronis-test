@@ -55,7 +55,7 @@ const updatedDate = computed(() => {
           <StatusBadge :status="data.status" />
         </div>
 
-        <div v-if="store.isAdmin" class="text-xs text-gray-400 mb-6">
+        <div v-if="store.showUserMeta" class="text-xs text-gray-400 mb-6">
           {{ t('deal.user') }} {{ data.userName }}
         </div>
 

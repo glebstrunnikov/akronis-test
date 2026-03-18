@@ -19,11 +19,11 @@ export const useMainStore = defineStore('main', () => {
     consecutiveErrorCount: 0,
     lastErrorType: null,
   })
-  const isAdmin = computed(() => user.value?.role === 'admin')
+  const showUserMeta = computed(() => user.value?.role === 'admin')
 
   function logout() {
     user.value = null
   }
 
-  return { user, isAdmin, requestInfo, login, logout }
+  return { user, showUserMeta, requestInfo, login, logout }
 })

@@ -7,7 +7,7 @@ import router from './router'
 import i18n from './i18n'
 import './assets/style.css'
 
-import { library, dom } from '@fortawesome/fontawesome-svg-core'
+import { library } from '@fortawesome/fontawesome-svg-core'
 import {
   faArrowsRotate,
   faPlus,

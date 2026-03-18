@@ -3,11 +3,29 @@ import mockUsers from '@/mock-data/mock-users.json'
 
 import { faker } from '@faker-js/faker'
 import type { User } from '@/types/user'
+import {
+  AMOUNT_MIN,
+  AMOUNT_RANGE,
+  CREATE_PROBABILITY,
+  DEAL_MAX_AGE_DAYS,
+  DELETE_PROBABILITY,
+  DUPLICATE_INJECT_PROBABILITY,
+  ERROR_PROBABILITY,
+  FETCH_BY_ID_DELAY_MS,
+  INITIAL_DEAL_COUNT,
+  MAX_DESCRIPTION_SENTENCES,
+  MAX_MUTATIONS_PER_TICK,
+  MIN_DEALS_COUNT,
+  NO_DESCRIPTION_PROBABILITY,
+  NORMAL_DELAY_BASE_MS,
+  NORMAL_DELAY_JITTER_MS,
+  SLOW_RESPONSE_DELAY_MS,
+  SLOW_RESPONSE_PROBABILITY,
+} from './deals-backend.config'
 
 const STATUSES = ['open', 'approved', 'rejected'] as const
-const MUTATION_INTERVAL_MS = 7000
-
 const typedMockUsers = mockUsers as User[]
+const MUTATION_INTERVAL_MS = 7000
 
 // Only non-admin users can own deals
 const partnerUsers = typedMockUsers.filter((u: User) => u.role !== 'admin') as User[]
@@ -23,7 +41,7 @@ function randomDate(daysBack: number): string {
 
 function generateOneDeal(): Deal {
   const user = randomItem(partnerUsers)
-  const createdAt = randomDate(400)
+  const createdAt = randomDate(DEAL_MAX_AGE_DAYS)
   const updatedAt = new Date(
     new Date(createdAt).getTime() + Math.random() * (Date.now() - new Date(createdAt).getTime()),
   ).toISOString()
@@ -33,46 +51,48 @@ function generateOneDeal(): Deal {
     userName: user.name,
     title: `${faker.commerce.department()} ${faker.company.buzzAdjective()} ${faker.company.catchPhraseNoun()}`,
     description:
-      Math.random() < 0.2 ? undefined : faker.lorem.sentences(Math.floor(Math.random() * 3) + 1),
-    amount: Math.floor(Math.random() * 240000) + 10000,
+      Math.random() < NO_DESCRIPTION_PROBABILITY
+        ? undefined
+        : faker.lorem.sentences(Math.floor(Math.random() * MAX_DESCRIPTION_SENTENCES) + 1),
+    amount: Math.floor(Math.random() * AMOUNT_RANGE) + AMOUNT_MIN,
     status: randomItem(STATUSES),
     createdAt,
     updatedAt,
   }
 }
 
-// Populate from seed file, then pad with generated deals up to 200
-let deals: Deal[] = [...Array.from({ length: 200 }, generateOneDeal)]
+// Populate from seed file, then pad with generated deals up to INITIAL_DEAL_COUNT
+let deals: Deal[] = [...Array.from({ length: INITIAL_DEAL_COUNT }, generateOneDeal)]
 // Independent mutation — fires regardless of polling
 setInterval(() => {
-  const mutationCount = Math.floor(Math.random() * 3) // 0-2 per tick
+  const mutationCount = Math.floor(Math.random() * MAX_MUTATIONS_PER_TICK) // 0-(MAX_MUTATIONS_PER_TICK-1) per tick
 
   for (let i = 0; i < mutationCount; i++) {
     const idx = Math.floor(Math.random() * deals.length)
     deals[idx] = {
       ...deals[idx]!,
       status: randomItem(STATUSES),
-      amount: Math.floor(Math.random() * 240000) + 10000,
+      amount: Math.floor(Math.random() * AMOUNT_RANGE) + AMOUNT_MIN,
       updatedAt: new Date().toISOString(),
     }
   }
 
-  // DELETE: ~10% chance, remove 1 deal (keep minimum 50)
-  if (Math.random() < 0.1 && deals.length > 50) {
+  // DELETE: ~DELETE_PROBABILITY chance, remove 1 deal (keep minimum MIN_DEALS_COUNT)
+  if (Math.random() < DELETE_PROBABILITY && deals.length > MIN_DEALS_COUNT) {
     const idx = Math.floor(Math.random() * deals.length)
     deals.splice(idx, 1)
   }
 
-  // CREATE: ~10% chance, add a new deal
-  if (Math.random() < 0.1) {
+  // CREATE: ~CREATE_PROBABILITY chance, add a new deal
+  if (Math.random() < CREATE_PROBABILITY) {
     deals.push(generateOneDeal())
   }
 
-  // Deduplicate by ID to prevent duplicates from growing unbounded
+  // Deduplicate by ID to prevent duplicates from growing unbounded. This doesn't actually represent the deduplication logic as required by the assignment, (more deduplication to happen on the frontend) but it keeps the dataset clean for testing.
   deals = [...new Map(deals.map((d) => [d.id, d])).values()]
 
-  // ~15% chance — inject a duplicate to test the frontend dedup logic
-  if (Math.random() < 0.15) {
+  // ~DUPLICATE_INJECT_PROBABILITY chance — inject a duplicate to test the frontend dedup logic
+  if (Math.random() < DUPLICATE_INJECT_PROBABILITY) {
     const src = deals[Math.floor(Math.random() * deals.length)]!
     deals.push({ ...src })
   }
@@ -135,9 +155,12 @@ export async function fetchDeals(params: {
   const start = (params.page - 1) * params.pageSize
   const page = result.slice(start, start + params.pageSize)
   return new Promise((resolve, reject) => {
-    const delay = Math.random() < 0.05 ? 10000 : 200 + Math.random() * 300
+    const delay =
+      Math.random() < SLOW_RESPONSE_PROBABILITY
+        ? SLOW_RESPONSE_DELAY_MS
+        : NORMAL_DELAY_BASE_MS + Math.random() * NORMAL_DELAY_JITTER_MS
     setTimeout(() => {
-      if (Math.random() < 0.08) {
+      if (Math.random() < ERROR_PROBABILITY) {
         reject(new Error('Simulated server error (500)'))
         return
       }
@@ -154,9 +177,10 @@ export async function fetchDealById(dealId: string, userId: string): Promise<Dea
     )
   }
   return new Promise((resolve, reject) => {
-    const delay = Math.random() < 0.05 ? 10000 : 150
+    const delay =
+      Math.random() < SLOW_RESPONSE_PROBABILITY ? SLOW_RESPONSE_DELAY_MS : FETCH_BY_ID_DELAY_MS
     setTimeout(() => {
-      if (Math.random() < 0.08) {
+      if (Math.random() < ERROR_PROBABILITY) {
         reject(new Error('Simulated server error (500)'))
         return
       }
