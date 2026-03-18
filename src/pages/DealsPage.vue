@@ -3,6 +3,7 @@ import router from '@/router'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useDeals } from '@/api/deals-frontend'
+import { useI18n } from 'vue-i18n'
 import { useMainStore } from '@/store/main'
 import { refDebounced } from '@vueuse/core'
 import type { DealFilters, FetchDealsParams } from '@/types/dealFilters'
@@ -11,10 +12,10 @@ import ThePagination from '@/components/ThePagination.vue'
 import SearchFilterPanel from '@/components/SearchFilterPanel.vue'
 import PageLoader from '@/components/ui/PageLoader.vue'
 const route = useRoute()
+const { t } = useI18n()
 const store = useMainStore()
 const page = computed(() => Number(route.query.page) || 1)
 const pageSize = 10
-const hasInitiallyLoaded = ref(false)
 
 function resetToFirstPage() {
   router.replace({ query: { ...route.query, page: undefined } })
@@ -43,11 +44,11 @@ const params = computed((): FetchDealsParams => {
 })
 const debouncedParams = refDebounced(params, 300)
 
-const { data: queryData, isLoading, isPending, isFetching, isError } = useDeals(debouncedParams)
+const { data: queryData, isLoading, isError } = useDeals(debouncedParams)
 const deals = computed(() => queryData.value?.data ?? [])
+const totalDeals = computed(() => queryData.value?.total ?? 0)
 const totalPages = computed(() => {
-  const total = queryData.value?.total ?? 0
-  return Math.ceil(total / pageSize)
+  return Math.ceil(totalDeals.value / pageSize)
 })
 
 const currentPage = computed({
@@ -67,17 +68,17 @@ watch([deals, isLoading], () => {
 </script>
 
 <template>
-  <div class="max-w-4xl mx-auto px-4 py-8 space-y-3">
-    <SearchFilterPanel v-model="filters" />
-    <PageLoader v-if="isLoading" message="Loading deals..." />
+  <div class="max-w-5xl mx-auto sm:px-4 py-2 sm:py-8 space-y-3">
+    <SearchFilterPanel v-model="filters" :totalDeals="totalDeals" />
+    <PageLoader v-if="isLoading" :message="t('deals.loading')" />
     <template v-else>
       <!-- Query errored and we never got data -->
       <div v-if="isError && !queryData" class="py-20 text-center text-sm">
-        <p class="text-red-400">Unable to load deals. Retrying…</p>
+        <p class="text-red-400">{{ t('deals.errorRetrying') }}</p>
       </div>
       <!-- Got a response, but it's empty -->
       <div v-else-if="deals.length === 0" class="py-20 text-center text-gray-400 text-sm">
-        No deals found. Please try widening your filters.
+        {{ t('deals.noDeals') }}
       </div>
       <template v-else>
         <DealCard v-for="deal in deals" :key="deal.id" :deal="deal" />

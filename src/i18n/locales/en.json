@@ -1,0 +1,65 @@
+{
+  "common": {
+    "statusOpen": "Open",
+    "statusApproved": "Approved",
+    "statusRejected": "Rejected"
+  },
+  "header": {
+    "title": "Partner Portal",
+    "errorTimeout": "Cannot reach the server. Some information may be outdated.",
+    "errorGeneric": "Service is experiencing issues. Some information may be outdated.",
+    "refresh": "Refresh"
+  },
+  "footer": {
+    "copyright": "© 2024. All rights reserved."
+  },
+  "deals": {
+    "title": "Deals",
+    "searchPlaceholder": "Search by title or user...",
+    "loading": "Loading deals...",
+    "errorRetrying": "Unable to load deals. Retrying…",
+    "noDeals": "No deals found. Please try widening your filters."
+  },
+  "filters": {
+    "title": "Filters",
+    "status": "Status",
+    "amount": "Amount",
+    "min": "Min",
+    "max": "Max",
+    "createdDate": "Created Date",
+    "accountName": "Account Name",
+    "dealName": "Deal Name",
+    "containsPlaceholder": "Contains...",
+    "clearAll": "Clear All Filters"
+  },
+  "pagination": {
+    "pageOf": "Page {current} of {total}"
+  },
+  "deal": {
+    "created": "Created",
+    "loading": "Loading deal...",
+    "notFound": "Deal not found.",
+    "errorRetrying": "Something went wrong. Retrying…",
+    "user": "User:",
+    "noDescription": "No description provided.",
+    "amount": "Amount",
+    "updated": "Updated"
+  },
+  "login": {
+    "title": "Login as",
+    "logout": "Log Out",
+    "admin": "Admin",
+    "partner": "Partner"
+  },
+  "notFound": {
+    "message": "Page not found",
+    "backHome": "Back to Home"
+  },
+  "date": {
+    "today": "today",
+    "yesterday": "yesterday",
+    "just_now": "just now",
+    "minutes_ago": "1 minute ago | {count} minutes ago",
+    "hours_ago": "1 hour ago | {count} hours ago"
+  }
+}

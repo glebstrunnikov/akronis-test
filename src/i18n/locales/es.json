@@ -1,0 +1,65 @@
+{
+  "common": {
+    "statusOpen": "Abierta",
+    "statusApproved": "Aprobada",
+    "statusRejected": "Rechazada"
+  },
+  "header": {
+    "title": "Portal de Socios",
+    "errorTimeout": "No se puede conectar con el servidor. Parte de la información puede estar desactualizada.",
+    "errorGeneric": "El servicio tiene problemas. Parte de la información puede estar desactualizada.",
+    "refresh": "Actualizar"
+  },
+  "footer": {
+    "copyright": "© 2024. Todos los derechos reservados."
+  },
+  "deals": {
+    "title": "Ofertas",
+    "searchPlaceholder": "Buscar por título o usuario...",
+    "loading": "Cargando ofertas...",
+    "errorRetrying": "No se pudieron cargar las ofertas. Reintentando…",
+    "noDeals": "No se encontraron ofertas. Intente ampliar sus filtros."
+  },
+  "filters": {
+    "title": "Filtros",
+    "status": "Estado",
+    "amount": "Monto",
+    "min": "Mín",
+    "max": "Máx",
+    "createdDate": "Fecha de creación",
+    "accountName": "Nombre de cuenta",
+    "dealName": "Nombre de oferta",
+    "containsPlaceholder": "Contiene...",
+    "clearAll": "Borrar todos los filtros"
+  },
+  "pagination": {
+    "pageOf": "Página {current} de {total}"
+  },
+  "deal": {
+    "created": "Creada",
+    "loading": "Cargando oferta...",
+    "notFound": "Oferta no encontrada.",
+    "errorRetrying": "Algo salió mal. Reintentando…",
+    "user": "Usuario:",
+    "noDescription": "Sin descripción.",
+    "amount": "Monto",
+    "updated": "Actualizada"
+  },
+  "login": {
+    "title": "Iniciar sesión como",
+    "logout": "Cerrar sesión",
+    "admin": "Administrador",
+    "partner": "Socio"
+  },
+  "notFound": {
+    "message": "Página no encontrada",
+    "backHome": "Volver al inicio"
+  },
+  "date": {
+    "today": "hoy",
+    "yesterday": "ayer",
+    "just_now": "ahora mismo",
+    "minutes_ago": "hace 1 minuto | hace {count} minutos",
+    "hours_ago": "hace 1 hora | hace {count} horas"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "common": {
+    "statusOpen": "オープン",
+    "statusApproved": "承認済み",
+    "statusRejected": "却下"
+  },
+  "header": {
+    "title": "パートナーポータル",
+    "errorTimeout": "サーバーに接続できません。一部の情報が古い可能性があります。",
+    "errorGeneric": "サービスに問題が発生しています。一部の情報が古い可能性があります。",
+    "refresh": "更新"
+  },
+  "footer": {
+    "copyright": "© 2024. All rights reserved."
+  },
+  "deals": {
+    "title": "案件",
+    "searchPlaceholder": "タイトルまたはユーザーで検索...",
+    "loading": "案件を読み込み中...",
+    "errorRetrying": "案件を読み込めませんでした。再試行中…",
+    "noDeals": "案件が見つかりません。フィルターの条件を広げてみてください。"
+  },
+  "filters": {
+    "title": "フィルター",
+    "status": "ステータス",
+    "amount": "金額",
+    "min": "最小",
+    "max": "最大",
+    "createdDate": "作成日",
+    "accountName": "アカウント名",
+    "dealName": "案件名",
+    "containsPlaceholder": "含む...",
+    "clearAll": "すべてのフィルターをクリア"
+  },
+  "pagination": {
+    "pageOf": "{total} ページ中 {current} ページ"
+  },
+  "deal": {
+    "created": "作成日",
+    "loading": "案件を読み込み中...",
+    "notFound": "案件が見つかりません。",
+    "errorRetrying": "エラーが発生しました。再試行中…",
+    "user": "ユーザー：",
+    "noDescription": "説明はありません。",
+    "amount": "金額",
+    "updated": "更新日"
+  },
+  "login": {
+    "title": "ログイン",
+    "logout": "ログアウト",
+    "admin": "管理者",
+    "partner": "パートナー"
+  },
+  "notFound": {
+    "message": "ページが見つかりません",
+    "backHome": "ホームに戻る"
+  },
+  "date": {
+    "today": "今日",
+    "yesterday": "昨日",
+    "just_now": "たった今",
+    "minutes_ago": "{count}分前",
+    "hours_ago": "{count}時間前"
+  }
+}

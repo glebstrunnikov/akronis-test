@@ -1,0 +1,65 @@
+{
+  "common": {
+    "statusOpen": "Offen",
+    "statusApproved": "Genehmigt",
+    "statusRejected": "Abgelehnt"
+  },
+  "header": {
+    "title": "Partnerportal",
+    "errorTimeout": "Server nicht erreichbar. Einige Informationen sind möglicherweise veraltet.",
+    "errorGeneric": "Der Dienst hat Probleme. Einige Informationen sind möglicherweise veraltet.",
+    "refresh": "Aktualisieren"
+  },
+  "footer": {
+    "copyright": "© 2024. Alle Rechte vorbehalten."
+  },
+  "deals": {
+    "title": "Deals",
+    "searchPlaceholder": "Nach Titel oder Benutzer suchen...",
+    "loading": "Deals werden geladen...",
+    "errorRetrying": "Deals konnten nicht geladen werden. Erneuter Versuch…",
+    "noDeals": "Keine Deals gefunden. Bitte erweitern Sie Ihre Filter."
+  },
+  "filters": {
+    "title": "Filter",
+    "status": "Status",
+    "amount": "Betrag",
+    "min": "Min",
+    "max": "Max",
+    "createdDate": "Erstellungsdatum",
+    "accountName": "Kontoname",
+    "dealName": "Dealname",
+    "containsPlaceholder": "Enthält...",
+    "clearAll": "Alle Filter löschen"
+  },
+  "pagination": {
+    "pageOf": "Seite {current} von {total}"
+  },
+  "deal": {
+    "created": "Erstellt",
+    "loading": "Deal wird geladen...",
+    "notFound": "Deal nicht gefunden.",
+    "errorRetrying": "Etwas ist schiefgelaufen. Erneuter Versuch…",
+    "user": "Benutzer:",
+    "noDescription": "Keine Beschreibung vorhanden.",
+    "amount": "Betrag",
+    "updated": "Aktualisiert"
+  },
+  "login": {
+    "title": "Anmelden als",
+    "logout": "Abmelden",
+    "admin": "Administrator",
+    "partner": "Partner"
+  },
+  "notFound": {
+    "message": "Seite nicht gefunden",
+    "backHome": "Zur Startseite"
+  },
+  "date": {
+    "today": "heute",
+    "yesterday": "gestern",
+    "just_now": "gerade eben",
+    "minutes_ago": "vor 1 Minute | vor {count} Minuten",
+    "hours_ago": "vor 1 Stunde | vor {count} Stunden"
+  }
+}

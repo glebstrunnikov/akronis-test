@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+const { t } = useI18n()
 const props = defineProps<{
   currentPage: number
   totalPages: number
@@ -25,7 +27,7 @@ function go(page: number) {
     </button>
 
     <span class="text-sm text-gray-600 min-w-[6rem] text-center">
-      Page {{ currentPage }} of {{ totalPages }}
+      {{ t('pagination.pageOf', { current: currentPage, total: totalPages }) }}
     </span>
 
     <button

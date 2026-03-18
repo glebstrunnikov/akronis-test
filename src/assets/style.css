@@ -1,1 +1,9 @@
 @import 'tailwindcss';
+
+@theme {
+  /* Breakpoints per requirements:
+     xs  = 22.5rem / 360px  – Mobile  (added)
+     md  = 48rem   / 768px  – Tablet  (Tailwind default)
+     xl  = 80rem   / 1280px – Desktop (Tailwind default) */
+  --breakpoint-xs: 22.5rem;
+}
