@@ -154,7 +154,7 @@ export async function fetchDealById(dealId: string, userId: string): Promise<Dea
     )
   }
   return new Promise((resolve, reject) => {
-    const delay = Math.random() < 0.05 ? 15000 : 150
+    const delay = Math.random() < 0.05 ? 10000 : 150
     setTimeout(() => {
       if (Math.random() < 0.08) {
         reject(new Error('Simulated server error (500)'))

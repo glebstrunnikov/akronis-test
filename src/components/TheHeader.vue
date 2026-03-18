@@ -10,8 +10,8 @@ const queryClient = useQueryClient()
 const showError = computed(() => store.requestInfo.consecutiveErrorCount >= 1)
 const errorMessage = computed(() =>
   store.requestInfo.lastErrorType === 'timeout'
-    ? 'Cannot reach the server.'
-    : 'Service is experiencing issues.',
+    ? 'Cannot reach the server. Some information may be outdated.'
+    : 'Service is experiencing issues. Some information may be outdated.',
 )
 
 function handleRefresh() {

@@ -57,12 +57,6 @@ const currentPage = computed({
 
 watch(filters, resetToFirstPage, { deep: true })
 
-watch(isFetching, (fetching) => {
-  if (!fetching && !hasInitiallyLoaded.value) {
-    hasInitiallyLoaded.value = true
-  }
-})
-
 // for edge case when fiters don't change, but the backend mutation deletes smth and current page becomes empty
 watch([deals, isLoading], () => {
   if (isLoading.value) return
@@ -75,14 +69,13 @@ watch([deals, isLoading], () => {
 <template>
   <div class="max-w-4xl mx-auto px-4 py-8 space-y-3">
     <SearchFilterPanel v-model="filters" />
-    <PageLoader v-if="!hasInitiallyLoaded && isFetching" message="Loading deals..." />
-    <template v-else-if="hasInitiallyLoaded">
-      <!-- Never received any data — error / timeout, retrying silently -->
-      <div v-if="!queryData && deals.length === 0" class="py-20 text-center text-sm space-y-2">
-        <p class="text-red-400">Unable to load deals. Retrying in the background…</p>
-        <p v-if="isFetching" class="text-gray-400 text-xs">Fetching…</p>
+    <PageLoader v-if="isLoading" message="Loading deals..." />
+    <template v-else>
+      <!-- Query errored and we never got data -->
+      <div v-if="isError && !queryData" class="py-20 text-center text-sm">
+        <p class="text-red-400">Unable to load deals. Retrying…</p>
       </div>
-      <!-- Got data, but nothing matches filters -->
+      <!-- Got a response, but it's empty -->
       <div v-else-if="deals.length === 0" class="py-20 text-center text-gray-400 text-sm">
         No deals found. Please try widening your filters.
       </div>
