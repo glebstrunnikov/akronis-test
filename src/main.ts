@@ -22,7 +22,7 @@ app.use(VueQueryPlugin, {
       queries: {
         staleTime: 10_000, // data considered fresh for 10s
         gcTime: 5 * 60_000, // unused cache garbage collected after 5min
-        retry: 2, // retry failed requests twice
+        retry: 0, // don't retry failed requests to surface errors immediately, rely on polling to recover
         refetchOnWindowFocus: true, // refetch when user returns to tab
       },
     },

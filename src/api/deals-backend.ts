@@ -21,10 +21,7 @@ function randomDate(daysBack: number): string {
   return new Date(Date.now() - Math.random() * daysBack * 86400000).toISOString()
 }
 
-let dealCounter = 0
-
 function generateOneDeal(): Deal {
-  dealCounter++
   const user = randomItem(partnerUsers)
   const createdAt = randomDate(400)
   const updatedAt = new Date(
@@ -138,29 +135,36 @@ export async function fetchDeals(params: {
   const start = (params.page - 1) * params.pageSize
   const page = result.slice(start, start + params.pageSize)
   return new Promise((resolve, reject) => {
-    setTimeout(
-      () => {
-        if (Math.random() < 0.08) {
-          reject(new Error('Simulated server error (500)'))
-          return
-        }
-        resolve({ data: page, total: result.length })
-      },
-      200 + Math.random() * 300,
-    )
+    const delay = Math.random() < 0.05 ? 10000 : 200 + Math.random() * 300
+    setTimeout(() => {
+      if (Math.random() < 0.08) {
+        reject(new Error('Simulated server error (500)'))
+        return
+      }
+      resolve({ data: page, total: result.length })
+    }, delay)
   })
 }
 
-export async function fetchDealById(dealId: string): Promise<Deal> {
+export async function fetchDealById(dealId: string, userId: string): Promise<Deal> {
   const deal = deals.find((d) => d.id === dealId)
-
+  if (deal && deal.userId !== userId && userId !== adminUser.id) {
+    return new Promise((_, reject) =>
+      setTimeout(() => reject(new Error(`Deal ${dealId} not found`)), 200),
+    )
+  }
   return new Promise((resolve, reject) => {
+    const delay = Math.random() < 0.05 ? 15000 : 150
     setTimeout(() => {
+      if (Math.random() < 0.08) {
+        reject(new Error('Simulated server error (500)'))
+        return
+      }
       if (!deal) {
         reject(new Error(`Deal ${dealId} not found`))
         return
       }
       resolve({ ...deal })
-    }, 150)
+    }, delay)
   })
 }

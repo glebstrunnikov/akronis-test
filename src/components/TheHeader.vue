@@ -1,14 +1,21 @@
 <script setup lang="ts">
-import { format } from 'date-fns'
+import { computed } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { useQueryClient } from '@tanstack/vue-query'
+import { useMainStore } from '@/store/main'
 
-const mockLastUpdated = new Date('2026-03-17T14:32:00')
-const showError = true
+const store = useMainStore()
+const queryClient = useQueryClient()
 
-const formattedDate = format(mockLastUpdated, 'MMM d, yyyy HH:mm')
+const showError = computed(() => store.requestInfo.consecutiveErrorCount >= 1)
+const errorMessage = computed(() =>
+  store.requestInfo.lastErrorType === 'timeout'
+    ? 'Cannot reach the server.'
+    : 'Service is experiencing issues.',
+)
 
 function handleRefresh() {
-  console.log('refresh clicked')
+  queryClient.invalidateQueries()
 }
 </script>
 
@@ -20,7 +27,7 @@ function handleRefresh() {
       </router-link>
     </div>
     <div v-if="showError" class="bg-red-100 text-red-600 py-1 text-center text-xs">
-      Data update failed. Deals shown as for {{ formattedDate }}.
+      {{ errorMessage }}
       <button
         class="inline-flex items-center gap-1 ml-1 text-red-800 hover:text-red-500 transition-colors cursor-pointer"
         @click="handleRefresh"

@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import type { Deal } from '../types/deal'
-import { dollarize } from '../util/dollarize'
-import mockDeals from '../mock-data/mock-deals.json'
-import { getRelativeDate, getTime } from '../util/dateTimeUtils'
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
+import { useDealById } from '@/api/deals-frontend'
+import type { Deal } from '@/types/deal'
+import { dollarize } from '@/util/dollarize'
+import { getRelativeDate, getTime } from '@/util/dateTimeUtils'
+import PageLoader from '@/components/ui/PageLoader.vue'
 
-const deal = mockDeals[0] as unknown as Deal
+const route = useRoute()
+const dealId = computed(() => route.params.dealId as string)
+
+const { data: deal, isLoading, isError, error } = useDealById(dealId)
+const isNotFound = computed(() => isError.value && error.value?.message.includes('not found'))
+const isTransientError = computed(() => isError.value && !isNotFound.value)
 
 function statusClass(status: Deal['status']): string {
   return {
@@ -18,7 +26,13 @@ function statusClass(status: Deal['status']): string {
 <template>
   <div class="py-10">
     <div class="mx-auto w-2/3">
-      <div v-if="deal" class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+      <PageLoader v-if="isLoading" message="Loading deal..." />
+      <!-- transient: keep showing stale data + a soft banner if available, else a retry message -->
+      <div v-else-if="isTransientError && !deal" class="text-center text-gray-500 mt-20">
+        Something went wrong. Retrying...
+      </div>
+      <div v-else-if="isNotFound" class="text-center text-gray-500 mt-20">Deal not found.</div>
+      <div v-else class="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
         <div class="flex items-center justify-between mb-6">
           <h1 class="text-2xl font-bold text-gray-900 mb-2">{{ deal.title }}</h1>
           <span
@@ -53,8 +67,6 @@ function statusClass(status: Deal['status']): string {
           </div>
         </div>
       </div>
-
-      <div v-else class="text-center text-gray-500 mt-20">Deal not found.</div>
     </div>
   </div>
 </template>

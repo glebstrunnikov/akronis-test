@@ -14,6 +14,7 @@ const route = useRoute()
 const store = useMainStore()
 const page = computed(() => Number(route.query.page) || 1)
 const pageSize = 10
+const hasInitiallyLoaded = ref(false)
 
 function resetToFirstPage() {
   router.replace({ query: { ...route.query, page: undefined } })
@@ -42,7 +43,7 @@ const params = computed((): FetchDealsParams => {
 })
 const debouncedParams = refDebounced(params, 300)
 
-const { data: queryData, isLoading } = useDeals(debouncedParams)
+const { data: queryData, isLoading, isPending, isFetching, isError } = useDeals(debouncedParams)
 const deals = computed(() => queryData.value?.data ?? [])
 const totalPages = computed(() => {
   const total = queryData.value?.total ?? 0
@@ -54,26 +55,41 @@ const currentPage = computed({
   set: (page) => router.replace({ query: { ...route.query, page: page === 1 ? undefined : page } }),
 })
 
+watch(filters, resetToFirstPage, { deep: true })
+
+watch(isFetching, (fetching) => {
+  if (!fetching && !hasInitiallyLoaded.value) {
+    hasInitiallyLoaded.value = true
+  }
+})
+
+// for edge case when fiters don't change, but the backend mutation deletes smth and current page becomes empty
 watch([deals, isLoading], () => {
   if (isLoading.value) return
   if (deals.value.length === 0 && page.value > 1) {
     resetToFirstPage()
   }
 })
-
-watch(filters, resetToFirstPage, { deep: true })
 </script>
 
 <template>
   <div class="max-w-4xl mx-auto px-4 py-8 space-y-3">
     <SearchFilterPanel v-model="filters" />
-    <PageLoader v-if="isLoading" message="Loading deals..." />
-    <template v-else>
-      <div v-if="deals.length === 0" class="py-20 text-center text-gray-400 text-sm">
+    <PageLoader v-if="!hasInitiallyLoaded && isFetching" message="Loading deals..." />
+    <template v-else-if="hasInitiallyLoaded">
+      <!-- Never received any data — error / timeout, retrying silently -->
+      <div v-if="!queryData && deals.length === 0" class="py-20 text-center text-sm space-y-2">
+        <p class="text-red-400">Unable to load deals. Retrying in the background…</p>
+        <p v-if="isFetching" class="text-gray-400 text-xs">Fetching…</p>
+      </div>
+      <!-- Got data, but nothing matches filters -->
+      <div v-else-if="deals.length === 0" class="py-20 text-center text-gray-400 text-sm">
         No deals found. Please try widening your filters.
       </div>
-      <DealCard v-for="deal in deals" :key="deal.id" :deal="deal" />
-      <ThePagination v-model:currentPage="currentPage" :totalPages="totalPages" />
+      <template v-else>
+        <DealCard v-for="deal in deals" :key="deal.id" :deal="deal" />
+        <ThePagination v-model:currentPage="currentPage" :totalPages="totalPages" />
+      </template>
     </template>
   </div>
 </template>
