@@ -1,7 +1,7 @@
 import type { Deal } from '../types/deal'
 import type { FetchDealsParams } from '@/types/dealFilters'
 import { useQuery } from '@tanstack/vue-query'
-import { fetchDeals, fetchDealById } from '@/api/deals-backend'
+import { fetchDeals, fetchDealById, fetchDealSummaryById } from '@/api/deals-backend'
 import { computed, type Ref } from 'vue'
 import { useMainStore } from '@/store/main'
 
@@ -68,5 +68,16 @@ export function useDealById(dealId: Ref<string>) {
     enabled: computed(() => !!dealId.value && !!store.user),
     refetchInterval: 10_000,
     refetchIntervalInBackground: false,
+  })
+}
+
+export function useDealSummary(dealId: Ref<string>) {
+  return useQuery({
+    queryKey: computed(() => ['ai-summary', dealId.value]),
+    queryFn: () => fetchDealSummaryById(dealId.value),
+    enabled: false,
+    staleTime: Infinity,
+    retry: false,
+    throwOnError: false,
   })
 }

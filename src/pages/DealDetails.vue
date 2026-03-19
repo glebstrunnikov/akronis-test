@@ -2,15 +2,14 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { useQuery } from '@tanstack/vue-query'
-import { useDealById } from '@/api/deals-frontend'
+import { useDealById, useDealSummary } from '@/api/deals-frontend'
 import { dollarize } from '@/util/dollarize'
 import { getRelativeDate, getTime } from '@/util/dateTimeUtils'
 import { useMainStore } from '@/store/main'
 import { useNow } from '@/composables/useNow'
 import PageLoader from '@/components/ui/PageLoader.vue'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
-import { AI_READY, summarizeDeal } from '@/api/openai'
+import { AI_READY } from '@/api/openai'
 
 const route = useRoute()
 const { t } = useI18n()
@@ -41,18 +40,7 @@ const updatedDate = computed(() => {
 
 const summaryEnabled = computed(() => AI_READY && !!data.value?.description)
 
-const {
-  data: aiSummary,
-  isFetching: isAiLoading,
-  refetch: triggerSummary,
-} = useQuery({
-  queryKey: computed(() => ['ai-summary', data.value?.description ?? '']),
-  queryFn: () => summarizeDeal(data.value!.description!),
-  enabled: false,
-  staleTime: Infinity,
-  retry: false,
-  throwOnError: false,
-})
+const { data: aiSummary, isFetching: isAiLoading, refetch: triggerSummary } = useDealSummary(dealId)
 
 async function handleSummarize() {
   if (!summaryEnabled.value) return

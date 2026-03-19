@@ -190,3 +190,10 @@ export async function fetchDealById(dealId: string, userId: string): Promise<Dea
     }, delay)
   })
 }
+
+export async function fetchDealSummaryById(dealId: string): Promise<string> {
+  const { summarizeDeal } = await import('./openai')
+  const deal = deals.find((d) => d.id === dealId)
+  if (!deal?.description) throw new Error(`No description available for deal ${dealId}`)
+  return summarizeDeal(deal.description)
+}
