@@ -11,7 +11,7 @@ function login(role: 'admin' | 'user') {
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center">
+  <div class="min-h-[70vh] flex items-center justify-center">
     <div class="w-full max-w-md px-8">
       <h1 class="text-3xl font-bold text-center mb-12 text-gray-800">{{ t('login.title') }}</h1>
 

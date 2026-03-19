@@ -44,6 +44,7 @@
     "errorRetrying": "エラーが発生しました。再試行中…",
     "user": "ユーザー：",
     "noDescription": "説明はありません。",
+    "backToList": "一覧に戻る",
     "amount": "金額",
     "updated": "更新日",
     "summarize": "AIで要約",

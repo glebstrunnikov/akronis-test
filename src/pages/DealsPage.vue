@@ -38,6 +38,7 @@ const params = computed((): FetchDealsParams => {
     page: page.value,
     pageSize,
     userId: store.user?.id!,
+    search: filters.value.search?.trim().toLowerCase() || undefined,
     accountName: filters.value.accountName?.trim().toLowerCase() || undefined,
     dealName: filters.value.dealName?.trim().toLowerCase() || undefined,
   }

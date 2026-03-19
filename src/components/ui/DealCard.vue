@@ -3,7 +3,6 @@ import { dollarize } from '@/util/dollarize'
 import { getTimeOrDate } from '@/util/dateTimeUtils'
 import { useNow } from '@/composables/useNow'
 import { computed } from 'vue'
-import { useMainStore } from '@/store/main'
 import { useI18n } from 'vue-i18n'
 import type { Deal } from '@/types/deal'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
@@ -11,7 +10,6 @@ import StatusBadge from '@/components/ui/StatusBadge.vue'
 const props = defineProps<{
   deal: Deal
 }>()
-const store = useMainStore()
 const { t } = useI18n()
 const now = useNow()
 const timeLabel = computed(() => {
@@ -26,7 +24,7 @@ const timeLabel = computed(() => {
     class="w-full rounded-xl border border-gray-200 bg-white px-6 py-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center gap-4"
   >
     <div class="flex-1 min-w-0">
-      <p v-if="store.showUserMeta" class="text-xs font-mono text-gray-400 mb-0.5">
+      <p class="text-xs font-mono text-gray-400 mb-0.5">
         {{ props.deal.userName }}
       </p>
       <h3 class="text-base font-semibold text-gray-900 truncate">{{ props.deal.title }}</h3>

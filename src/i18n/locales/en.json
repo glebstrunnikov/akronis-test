@@ -44,6 +44,7 @@
     "errorRetrying": "Something went wrong. Retrying…",
     "user": "User:",
     "noDescription": "No description provided.",
+    "backToList": "Back to deals",
     "amount": "Amount",
     "updated": "Updated",
     "summarize": "Summarize with AI",

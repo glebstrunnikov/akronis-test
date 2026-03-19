@@ -65,6 +65,13 @@ async function handleSummarize() {
 <template>
   <div class="py-10">
     <div class="mx-auto sm:w-4/5 md:w-2/3">
+      <RouterLink
+        to="/deals"
+        class="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-gray-800 transition-colors mb-4"
+      >
+        <span class="text-base">←</span>
+        {{ t('deal.backToList') }}
+      </RouterLink>
       <PageLoader v-if="isLoading" :message="t('deal.loading')" />
       <div v-else-if="isNotFound" class="text-center text-gray-500 mt-20">
         {{ t('deal.notFound') }}
@@ -78,9 +85,7 @@ async function handleSummarize() {
           <StatusBadge :status="data.status" />
         </div>
 
-        <div v-if="store.showUserMeta" class="text-xs text-gray-400 mb-6">
-          {{ t('deal.user') }} {{ data.userName }}
-        </div>
+        <div class="text-xs text-gray-400 mb-6">{{ t('deal.user') }} {{ data.userName }}</div>
 
         <button
           v-if="AI_READY && data.description"
