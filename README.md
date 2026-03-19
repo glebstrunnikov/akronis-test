@@ -23,6 +23,17 @@ npm run dev
 
 Open the app and pick a user from the login screen. Select **Admin** to view all deals, or a partner account to see only their assigned deals.
 
+### AI Summarization (optional)
+
+Create a `.env` file in the project root to enable the AI-powered deal summarization feature:
+
+```
+VITE_AI_ENABLED=true
+VITE_OPENAI_API_KEY=sk-...
+```
+
+If `VITE_AI_ENABLED` is omitted or set to anything other than `true`, the feature is completely absent from the UI with no other effect on the application.
+
 ---
 
 ## Tech Stack
@@ -188,6 +199,10 @@ API errors are caught at the TanStack Query layer. Raw error objects and stack t
 
 The project uses a minimal, well-maintained dependency set. Dependency versions are pinned with caret ranges and should be regularly audited with `npm audit`.
 
+**6. API Key Exposure (AI feature)**
+
+In a frontend-only application, any secret that the browser needs to use must be delivered to the browser — which means it can always be found by inspecting the network traffic, the bundle, or runtime memory. There is no client-side mechanism that can prevent this; obfuscation or encoding only adds trivial friction. The only real solution is to never send the key to the client at all: in a production deployment, calls to OpenAI must be proxied through a backend endpoint that holds the key server-side. This is an accepted limitation of this demo. It is documented in [`readmeAI.md`](readmeAI.md) and in `src/api/openai.ts`.
+
 ---
 
 ## API Error Handling
@@ -205,6 +220,8 @@ Errors do not clear the existing deal list. Users can continue reading the last 
 
 ## AI Usage
 
+### Development tooling
+
 AI tools (GitHub Copilot) were used during development for:
 
 - Accelerating boilerplate and repetitive code (component scaffolding, type definitions).
@@ -212,3 +229,7 @@ AI tools (GitHub Copilot) were used during development for:
 - Drafting documentation prose, which was then reviewed and edited.
 
 All architectural decisions, logic implementation, and review were performed by the author. AI-generated code was not accepted without understanding and verification.
+
+### Runtime AI feature — Deal Summarization
+
+The application includes an optional AI-powered feature that generates a concise summary of a deal's description on demand, using the OpenAI Chat Completions API. It is fully documented in [`readmeAI.md`](readmeAI.md), including the problem it solves, why it improves UX, the implementation approach, and its limitations.

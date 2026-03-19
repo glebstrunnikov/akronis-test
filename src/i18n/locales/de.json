@@ -8,7 +8,9 @@
     "title": "Partnerportal",
     "errorTimeout": "Server nicht erreichbar. Einige Informationen sind möglicherweise veraltet.",
     "errorGeneric": "Der Dienst hat Probleme. Einige Informationen sind möglicherweise veraltet.",
-    "refresh": "Aktualisieren"
+    "refresh": "Aktualisieren",
+    "aiKeyMissing": "KI-Zusammenfassung ist aktiviert, aber kein API-Schlüssel konfiguriert.",
+    "aiError": "KI-Zusammenfassung fehlgeschlagen. Bitte versuchen Sie es später erneut."
   },
   "footer": {
     "copyright": "© 2024. Alle Rechte vorbehalten."
@@ -43,7 +45,11 @@
     "user": "Benutzer:",
     "noDescription": "Keine Beschreibung vorhanden.",
     "amount": "Betrag",
-    "updated": "Aktualisiert"
+    "updated": "Aktualisiert",
+    "summarize": "Mit KI zusammenfassen",
+    "summarizing": "Zusammenfassen…",
+    "aiSummary": "KI-Zusammenfassung",
+    "aiDisclaimer": "Diese Zusammenfassung wurde von einer KI erstellt und ist möglicherweise nicht vollständig korrekt."
   },
   "login": {
     "title": "Anmelden als",

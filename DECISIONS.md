@@ -16,19 +16,19 @@ In this setup, the only state that can realistically be checked is the client-si
 
 3. Polling
 
-Polling was chosen over a WebSocket-based approach mostly due to being a reliable and simple solution, which seemed more appropriate for the scale of the assignment. Although WebSockets can provide lower-latency updates, they also introduce additional complexity around connection management, reconnection, missed events, and state resynchronization. Polling was sufficient to keep the UI reasonably fresh and leave more time for refining the rest of the features and verifying the application for bugs and edge cases.
+Polling was chosen over a WebSocket-based approach mostly due to being a reliable and simple solution, which was explicitly permitted by the requirements and seemed more appropriate for the scale of the assignment. Although WebSockets can provide lower-latency updates, they also introduce additional complexity around connection management, reconnection, missed events, and state resynchronization. Polling was sufficient to keep the UI reasonably fresh and leave more time for refining the rest of the features and verifying the application for bugs and edge cases.
 
 4. Pagination
 
 Pagination over infinite scroll seemed a better solution given the real-time update requirement. When a user scrolls down for a sufficient amount of pages, each refetch with changed data (e.g. new deal appearing) would make all the accumulated cards rerender, which effectively kills performance and makes working with later deals practically impossible.
 
-5. Caching and querying
+5. AI feature: deal summarization
 
-TanStack Query was chosen to manage all server state — fetching, caching, background refresh, and error/loading states — while Pinia owns UI state: the current user session, active locale, and application-level flags. TanStack Query handles the full data lifecycle automatically: responses are cached by query identity, stale data is refreshed in the background without blocking the UI, and manual refresh simply invalidates the cache to force an immediate re-fetch. This separation means components never manage fetch lifecycles directly. Vue I18n was the natural choice for internationalization as the officially supported Vue ecosystem library with full Composition API support.
+For the deal summarization feature, an LLM-based approach (OpenAI `gpt-4o-mini`) was chosen. The deal descriptions are long, formally written, and highly variable in structure — an LLM handles this class of text generation reliably out of the box, and `gpt-4o-mini` is the most cost-efficient actively maintained OpenAI model that is sufficient for short-form summaries.
 
 # State management choice
 
-See section 5 above.
+TanStack Query was chosen to manage all server state — fetching, caching, background refresh, and error/loading states — while Pinia owns UI state: the current user session, active locale, and application-level flags. TanStack Query handles the full data lifecycle automatically: responses are cached by query identity, stale data is refreshed in the background without blocking the UI, and manual refresh simply invalidates the cache to force an immediate re-fetch. This separation means components never manage fetch lifecycles directly. Vue I18n was the natural choice for internationalization as the officially supported Vue ecosystem library with full Composition API support.
 
 # Scalability approach
 
@@ -36,4 +36,4 @@ The two most impactful changes for scaling this application would be switching f
 
 # Bottlenecks and risks
 
-Polling fires on a fixed interval regardless of whether data has changed, wasting bandwidth under low-activity conditions. Role-based access control is enforced entirely on the client side and is therefore trivially bypassable; this is an accepted limitation of a frontend-only simulation that a real backend would resolve.
+Polling fires on a fixed interval regardless of whether data has changed, wasting bandwidth under low-activity conditions. Role-based access control is enforced entirely on the client side and is therefore trivially bypassable; this is an accepted limitation of a frontend-only simulation that a real backend would resolve. The OpenAI API key is embedded in the client bundle when the AI feature is enabled (Vite inlines all `VITE_` env variables at build time); in a production system this must be resolved by proxying the request through a backend endpoint.

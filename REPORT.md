@@ -4,21 +4,22 @@
 
 | Task                                                 | Estimated Time | Actual Time | Notes |
 | ---------------------------------------------------- | -------------- | ----------- | ----- |
-| Assess the requirements, write estimations           | 2h             | Xh          |       |
-| Boilerplate code, routes, basic components           | 2h             | Xh          |       |
-| Basic UI: layout, header, footer, cards, inputs etc  | 4h             | Xh          |       |
-| API: mock setup, frontend part                       | 1h             | Xh          |       |
-| Role-based access (fake)                             | 1h             | Xh          |       |
-| Startup state logic, store, basic display by request | 1h             | Xh          |       |
-| Polling, data deduplication, error handling          | 3h             | Xh          |       |
-| Pagination/scroll                                    | 1h             | Xh          |       |
-| Search                                               | 3h             | Xh          |       |
-| Filters                                              | 3h             | Xh          |       |
-| Language detection and switcher, i18n texts          | 2h             | Xh          |       |
-| Security audit                                       | 2h             | Xh          |       |
-| Responsive design insurance                          | 2h             | Xh          |       |
-| Documentation                                        | 2h             | Xh          |       |
-| **Total**                                            | **29h**        | **Xh**      |       |
+| Assess the requirements, write estimations           | 2h             | 3h          |       |
+| Boilerplate code, routes, basic components           | 2h             | 2h          |       |
+| Basic UI: layout, header, footer, cards, inputs etc  | 4h             | 3h          |       |
+| API: mock setup, frontend part                       | 1h             | 5h          |       |
+| Role-based access (fake)                             | 1h             | 1h          |       |
+| Startup state logic, store, basic display by request | 1h             | 1h          |       |
+| Polling, data deduplication, error handling          | 3h             | 3h          |       |
+| Pagination/scroll                                    | 1h             | 1h          |       |
+| Search                                               | 3h             | 1h          |       |
+| Filters                                              | 3h             | 1h          |       |
+| Language detection and switcher, i18n texts          | 2h             | 2h          |       |
+| Security audit                                       | 2h             | 1h          |       |
+| Responsive design insurance                          | 2h             | 3h          |       |
+| Documentation                                        | 2h             | 3h          |       |
+| AI bonus                                             | ?              | 3h          |       |
+| **Total**                                            | **29h**        | **33h**     |       |
 
 ## Challenges Encountered
 
@@ -39,6 +40,7 @@ The main decisions, along with their rationale, are documented in detail in [DEC
 
 - **Switch from polling to WebSockets:** The most impactful performance improvement would be replacing the fixed-interval polling with a WebSocket-based push model. This would eliminate unnecessary requests during quiet periods, reduce latency for high-frequency updates, and make the real-time behavior feel genuinely live rather than periodically refreshed.
 - **Introduce a real backend:** Replacing the client-side auth simulation with a proper backend would move role-based access control to a server-enforced security boundary, enable real session management with HttpOnly cookies, and provide auditable access logs — turning the current UX convenience into an actual security control.
+- **Proxy the OpenAI call through a backend endpoint:** The current AI summarization feature embeds the API key in the client bundle (a consequence of using `VITE_` prefixed env variables). A lightweight backend proxy would hold the key server-side, eliminating the exposure entirely and making the feature safe for production deployment.
 
 ## Known Limitations and Technical Debt
 
@@ -46,3 +48,4 @@ The main decisions, along with their rationale, are documented in detail in [DEC
 - **Fixed-interval polling:** The polling approach fires on a regular cadence regardless of backend activity. Under low-mutation conditions this results in avoidable network traffic. A push-based mechanism such as WebSockets would be a more bandwidth-efficient choice as the application scales.
 - **No real persistence:** The in-memory mock resets on every page reload. A real backend with a database would be required to support persistent deal state.
 - **Machine-translated locales:** Non-English translations (`de`, `es`, `ja`) were generated with AI assistance and have not been reviewed by native speakers.
+- **AI API key in client bundle:** When the AI summarization feature is enabled, the OpenAI API key must be delivered to the browser to be used — which means it can always be found by inspecting network traffic or runtime memory. This is a fundamental constraint of any no-backend setup. It must be resolved via a backend proxy before any production deployment.

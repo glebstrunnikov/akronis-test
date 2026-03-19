@@ -1,5 +1,6 @@
 import type { Deal } from '@/types/deal'
 import mockUsers from '@/mock-data/mock-users.json'
+import mockDealDescriptions from '@/mock-data/mock-deal-descriptions.json'
 
 import { faker } from '@faker-js/faker'
 import type { User } from '@/types/user'
@@ -13,7 +14,6 @@ import {
   ERROR_PROBABILITY,
   FETCH_BY_ID_DELAY_MS,
   INITIAL_DEAL_COUNT,
-  MAX_DESCRIPTION_SENTENCES,
   MAX_MUTATIONS_PER_TICK,
   MIN_DEALS_COUNT,
   NO_DESCRIPTION_PROBABILITY,
@@ -51,9 +51,7 @@ function generateOneDeal(): Deal {
     userName: user.name,
     title: `${faker.commerce.department()} ${faker.company.buzzAdjective()} ${faker.company.catchPhraseNoun()}`,
     description:
-      Math.random() < NO_DESCRIPTION_PROBABILITY
-        ? undefined
-        : faker.lorem.sentences(Math.floor(Math.random() * MAX_DESCRIPTION_SENTENCES) + 1),
+      Math.random() < NO_DESCRIPTION_PROBABILITY ? undefined : randomItem(mockDealDescriptions),
     amount: Math.floor(Math.random() * AMOUNT_RANGE) + AMOUNT_MIN,
     status: randomItem(STATUSES),
     createdAt,

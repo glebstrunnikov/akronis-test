@@ -8,7 +8,9 @@
     "title": "Portal de Socios",
     "errorTimeout": "No se puede conectar con el servidor. Parte de la información puede estar desactualizada.",
     "errorGeneric": "El servicio tiene problemas. Parte de la información puede estar desactualizada.",
-    "refresh": "Actualizar"
+    "refresh": "Actualizar",
+    "aiKeyMissing": "El resumen con IA está activado pero no hay clave de API configurada.",
+    "aiError": "El resumen con IA falló. Por favor, inténtelo más tarde."
   },
   "footer": {
     "copyright": "© 2024. Todos los derechos reservados."
@@ -43,7 +45,11 @@
     "user": "Usuario:",
     "noDescription": "Sin descripción.",
     "amount": "Monto",
-    "updated": "Actualizada"
+    "updated": "Actualizada",
+    "summarize": "Resumir con IA",
+    "summarizing": "Resumiendo…",
+    "aiSummary": "Resumen de IA",
+    "aiDisclaimer": "Este resumen fue generado por IA y puede no ser completamente preciso."
   },
   "login": {
     "title": "Iniciar sesión como",

@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { useQueryClient } from '@tanstack/vue-query'
 import { useMainStore } from '@/store/main'
 import { setLocaleCookie } from '@/i18n'
+import { AI_ENABLED, AI_READY } from '@/api/openai'
 
 const { t, locale } = useI18n()
 const store = useMainStore()
@@ -34,6 +35,44 @@ function changeLocale(event: Event) {
   locale.value = value
   setLocaleCookie(value)
 }
+
+// Auto-dismiss AI key missing warning after 8s
+const showAiKeyWarning = ref(AI_ENABLED && !AI_READY)
+let keyWarningTimer: ReturnType<typeof setTimeout> | null = null
+if (showAiKeyWarning.value) {
+  keyWarningTimer = setTimeout(() => {
+    showAiKeyWarning.value = false
+  }, 8000)
+}
+
+// Auto-dismiss AI error after 5s
+let aiErrorTimer: ReturnType<typeof setTimeout> | null = null
+watch(
+  () => store.aiError,
+  (val) => {
+    if (aiErrorTimer) clearTimeout(aiErrorTimer)
+    if (val) {
+      aiErrorTimer = setTimeout(() => {
+        store.aiError = false
+      }, 5000)
+    }
+  },
+)
+
+onUnmounted(() => {
+  if (keyWarningTimer) clearTimeout(keyWarningTimer)
+  if (aiErrorTimer) clearTimeout(aiErrorTimer)
+})
+
+// Single banner: server error takes priority over AI warnings
+type BannerType = 'serverError' | 'aiKeyMissing' | 'aiError' | null
+const bannerType = computed<BannerType>(() => {
+  if (showError.value) return 'serverError'
+  if (showAiKeyWarning.value) return 'aiKeyMissing'
+  if (store.aiError) return 'aiError'
+  return null
+})
+const bannerIsWarning = computed(() => bannerType.value !== 'serverError')
 </script>
 
 <template>
@@ -70,7 +109,17 @@ function changeLocale(event: Event) {
         />
       </div>
     </div>
-    <div v-if="showError" class="bg-red-100 text-red-600 p-1 text-center text-xs">
+  </header>
+  <div
+    v-if="bannerType"
+    :class="[
+      'p-1 text-center text-xs border-b',
+      bannerIsWarning
+        ? 'bg-yellow-50 border-yellow-200 text-yellow-800'
+        : 'bg-red-100 border-red-200 text-red-600',
+    ]"
+  >
+    <template v-if="bannerType === 'serverError'">
       {{ errorMessage }}
       <button
         class="inline-flex items-center gap-1 ml-1 text-red-800 hover:text-red-500 transition-colors cursor-pointer"
@@ -79,6 +128,24 @@ function changeLocale(event: Event) {
         <font-awesome-icon :icon="['fas', 'arrows-rotate']" />
         {{ t('header.refresh') }}
       </button>
-    </div>
-  </header>
+    </template>
+    <template v-else-if="bannerType === 'aiKeyMissing'">
+      {{ t('header.aiKeyMissing') }}
+      <button
+        class="ml-2 opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
+        @click="showAiKeyWarning = false"
+      >
+        ✕
+      </button>
+    </template>
+    <template v-else-if="bannerType === 'aiError'">
+      {{ t('header.aiError') }}
+      <button
+        class="ml-2 opacity-60 hover:opacity-100 transition-opacity cursor-pointer"
+        @click="store.aiError = false"
+      >
+        ✕
+      </button>
+    </template>
+  </div>
 </template>

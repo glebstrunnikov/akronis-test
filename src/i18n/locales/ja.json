@@ -8,7 +8,9 @@
     "title": "パートナーポータル",
     "errorTimeout": "サーバーに接続できません。一部の情報が古い可能性があります。",
     "errorGeneric": "サービスに問題が発生しています。一部の情報が古い可能性があります。",
-    "refresh": "更新"
+    "refresh": "更新",
+    "aiKeyMissing": "AI要約が有効ですが、APIキーが設定されていません。",
+    "aiError": "AI要約に失敗しました。後でもう一度お試しください。"
   },
   "footer": {
     "copyright": "© 2024. All rights reserved."
@@ -43,7 +45,11 @@
     "user": "ユーザー：",
     "noDescription": "説明はありません。",
     "amount": "金額",
-    "updated": "更新日"
+    "updated": "更新日",
+    "summarize": "AIで要約",
+    "summarizing": "要約中…",
+    "aiSummary": "AI要約",
+    "aiDisclaimer": "この要約はAIによって生成されたものであり、完全に正確ではない場合があります。"
   },
   "login": {
     "title": "ログイン",

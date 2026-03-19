@@ -2,14 +2,15 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { useQuery } from '@tanstack/vue-query'
 import { useDealById } from '@/api/deals-frontend'
-import type { Deal } from '@/types/deal'
 import { dollarize } from '@/util/dollarize'
 import { getRelativeDate, getTime } from '@/util/dateTimeUtils'
 import { useMainStore } from '@/store/main'
 import { useNow } from '@/composables/useNow'
 import PageLoader from '@/components/ui/PageLoader.vue'
 import StatusBadge from '@/components/ui/StatusBadge.vue'
+import { AI_READY, summarizeDeal } from '@/api/openai'
 
 const route = useRoute()
 const { t } = useI18n()
@@ -37,6 +38,28 @@ const updatedDate = computed(() => {
   now.value
   return data.value ? getRelativeDate(data.value.updatedAt) : ''
 })
+
+const summaryEnabled = computed(() => AI_READY && !!data.value?.description)
+
+const {
+  data: aiSummary,
+  isFetching: isAiLoading,
+  refetch: triggerSummary,
+} = useQuery({
+  queryKey: computed(() => ['ai-summary', data.value?.description ?? '']),
+  queryFn: () => summarizeDeal(data.value!.description!),
+  enabled: false,
+  staleTime: Infinity,
+  retry: false,
+  throwOnError: false,
+})
+
+async function handleSummarize() {
+  if (!summaryEnabled.value) return
+  store.aiError = false
+  const result = await triggerSummary()
+  if (result.error) store.aiError = true
+}
 </script>
 
 <template>
@@ -59,10 +82,30 @@ const updatedDate = computed(() => {
           {{ t('deal.user') }} {{ data.userName }}
         </div>
 
-        <p v-if="data.description" class="text-gray-600 leading-relaxed mb-8">
+        <button
+          v-if="AI_READY && data.description"
+          :disabled="isAiLoading"
+          class="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-lg text-sm font-medium bg-linear-to-r from-blue-500 to-violet-500 text-white hover:from-blue-600 hover:to-violet-600 disabled:opacity-60 disabled:cursor-not-allowed transition-all shadow-sm cursor-pointer"
+          @click="handleSummarize"
+        >
+          <font-awesome-icon :icon="['fas', 'wand-magic-sparkles']" />
+          {{ isAiLoading ? t('deal.summarizing') : t('deal.summarize') }}
+        </button>
+
+        <div v-if="aiSummary" class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+          <div class="flex items-center gap-2 mb-2">
+            <font-awesome-icon :icon="['fas', 'wand-magic-sparkles']" class="text-blue-500" />
+            <span class="font-semibold text-blue-800 text-sm">{{ t('deal.aiSummary') }}</span>
+          </div>
+          <p class="text-gray-700 text-sm leading-relaxed mb-3">{{ aiSummary }}</p>
+          <p class="text-xs text-gray-400 italic">{{ t('deal.aiDisclaimer') }}</p>
+        </div>
+
+        <p v-if="data.description" class="text-gray-600 leading-relaxed mb-4">
           {{ data.description }}
         </p>
-        <p v-else class="text-gray-400 italic mb-8">{{ t('deal.noDescription') }}</p>
+        <p v-else class="text-gray-400 italic mb-4">{{ t('deal.noDescription') }}</p>
+
         <div
           class="border-t border-gray-100 pt-6 grid grid-cols-2 gap-6 sm:flex sm:justify-between"
         >

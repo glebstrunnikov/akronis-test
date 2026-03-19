@@ -13,6 +13,7 @@ import {
   faPlus,
   faChevronDown,
   faChevronUp,
+  faWandMagicSparkles,
 } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
@@ -33,7 +34,7 @@ app.use(createPinia())
 app.use(router)
 app.use(i18n)
 
-library.add(faArrowsRotate, faPlus, faChevronDown, faChevronUp)
+library.add(faArrowsRotate, faPlus, faChevronDown, faChevronUp, faWandMagicSparkles)
 
 app.component('font-awesome-icon', FontAwesomeIcon)
 
